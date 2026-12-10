@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Antony Zimson — Embedded Systems Engineer. Embedded firmware, PCB design, circuit design and embedded Linux.">
+  <title>Antony Zimson | Embedded Systems Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="Antony Zimson home"><span class="brand-mark">AZ</span><span>ANTONY<span class="blue">.</span></span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><i class="status-dot"></i> EMBEDDED SYSTEMS ENGINEER <span class="eyebrow-rule"></span> AVAILABLE FOR PROJECTS</div>
+        <h1>Building ideas<br>into <span class="gradient">working</span><br>technology<span class="blue">.</span></h1>
+        <p class="lead">I work across embedded hardware and firmware — transforming circuit concepts, PCB designs and low-level software into dependable electronic systems.</p>
+        <div class="hero-actions"><a class="btn primary" href="#work">Explore my work <span>↘</span></a><a class="simple-link" href="#contact">Discuss a project <span>↗</span></a></div>
+        <div class="hero-tags"><span>PCB DESIGN</span><span>EMBEDDED FIRMWARE</span><span>EMBEDDED LINUX</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract microcontroller and circuit board illustration">
+        <div class="visual-meta"><span>HARDWARE / SOFTWARE</span><span>FIG. 001</span></div>
+        <div class="circuit-grid"></div>
+        <svg class="traces" viewBox="0 0 600 500" aria-hidden="true">
+          <g fill="none" stroke="#277ee9" stroke-width="2"><path d="M0 90h115v55h90v55h70"/><path d="M600 75H485v55h-75v75h-60"/><path d="M0 390h110v-55h90v-45h75"/><path d="M600 405H490v-55h-80v-55h-60"/><path d="M80 0v65h60v55"/><path d="M520 0v70h-55v50"/><path d="M90 500v-65h60v-40"/><path d="M510 500v-65h-55v-40"/></g>
+          <g fill="#63baff"><circle cx="0" cy="90" r="5"/><circle cx="600" cy="75" r="5"/><circle cx="0" cy="390" r="5"/><circle cx="600" cy="405" r="5"/><circle cx="80" cy="0" r="5"/><circle cx="520" cy="0" r="5"/></g>
+        </svg>
+        <div class="chip"><div class="chip-inner"><b>AZ</b><span>SYSTEM CORE</span><small>MCU · RTOS · I/O</small></div></div>
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="float-label label-a"><i></i> REAL-TIME SYSTEMS</div><div class="float-label label-b">01 <span>DESIGN → BUILD</span></div>
+        <div class="visual-footer"><span>ENGINEERING WITH INTENT</span><span>EST. IN CURIOSITY</span></div>
+      </div>
+      <div class="scroll-hint"><span>SCROLL TO EXPLORE</span><i></i><span>01 / 05</span></div>
+    </section>
+
+    <section class="focus-strip"><div class="wrap strip-inner"><span class="micro-label">MY FOCUS</span><p>Bridging <strong>electronics</strong>, <strong>low-level software</strong> and <strong>real-world products.</strong></p><span class="asterisk">✳</span></div></section>
+
+    <section class="section wrap" id="work">
+      <div class="section-heading"><div><div class="eyebrow">01 / SELECTED WORK</div><h2>Engineering,<br><span class="muted">in practice.</span></h2></div><p>A snapshot of my engineering interests and project experience. These cards are editable placeholders: add approved project photos, verified details and outcomes before publishing.</p></div>
+      <div class="projects">
+        <article class="project project-wide">
+          <div class="project-art art-pcb"><span class="art-index">HARDWARE / 001</span><div class="pcb"><div class="pcb-trace t1"></div><div class="pcb-trace t2"></div><div class="pcb-trace t3"></div><div class="pcb-mcu">MCU</div><div class="pcb-port"></div><i class="component c1"></i><i class="component c2"></i><i class="component c3"></i></div><span class="art-caption">MOTOR CONTROL<br>PLATFORM</span></div>
+          <div class="project-copy"><div><span class="project-type">PCB DESIGN · EMBEDDED FIRMWARE</span><h3>BLDC Motor Control Platform</h3><p>Concept direction for a compact controller with MCU-based control, sensing, power rails and expansion interfaces.</p></div><span class="project-no">01</span></div>
+        </article>
+        <article class="project">
+          <div class="project-art art-secure"><span class="art-index">FIRMWARE / 002</span><div class="secure-orbit"></div><div class="secure-box"><span>SECURE</span><b>BOOT</b><small>AUTHENTICATE // VERIFY // UPDATE</small></div></div>
+          <div class="project-copy"><div><span class="project-type">EMBEDDED C · FIRMWARE SECURITY</span><h3>Secure Bootloader</h3><p>Firmware authentication, flash management and A/B update concepts for microcontroller platforms.</p></div><span class="project-no">02</span></div>
+        </article>
+        <article class="project">
+          <div class="project-art art-linux"><span class="art-index">LINUX / 003</span><div class="terminal"><div class="terminal-bar"><i></i><i></i><i></i><span>embedded@target: ~</span></div><div class="terminal-content"><p><b>$</b> bitbake core-image-minimal</p><p class="term-blue">Loading embedded environment...</p><p><b>$</b> insmod sensor_driver.ko</p><p class="term-green">[ OK ] module initialized</p><p class="term-cursor">_</p></div></div></div>
+          <div class="project-copy"><div><span class="project-type">EMBEDDED LINUX · YOCTO</span><h3>Embedded Linux Development</h3><p>Linux kernel modules, board-level integration and Yocto-based development workflows.</p></div><span class="project-no">03</span></div>
+        </article>
+        <article class="project">
+          <div class="project-art art-schematic"><span class="art-index">ELECTRONICS / 004</span><div class="schematic"><span class="node node-in">VIN</span><span class="node node-gnd">GND</span><span class="node node-out">OUT</span><div class="wire wire-a"></div><div class="wire wire-b"></div><div class="wire wire-c"></div><div class="resistor">R1<br>10K</div><div class="opamp">+</div></div></div>
+          <div class="project-copy"><div><span class="project-type">CIRCUIT DESIGN · ANALOG / DIGITAL</span><h3>Electronic Circuit Design</h3><p>Design exploration for sensor interfaces, signal conditioning and practical electronic subsystems.</p></div><span class="project-no">04</span></div>
+        </article>
+      </div>
+      <p class="project-note"><span>↳</span> Keep client, employer and confidential project information off this public site unless you have permission to share it.</p>
+    </section>
+
+    <section class="services" id="services"><div class="wrap section">
+      <div class="section-heading"><div><div class="eyebrow">02 / WHAT I CAN HELP WITH</div><h2>From first sketch<br>to <span class="gradient">functional system.</span></h2></div><p>Flexible engineering support for startups, product teams and businesses developing electronic products.</p></div>
+      <div class="service-list">
+        <div class="service-row"><span class="service-no">01</span><div><h3>PCB Design</h3><p>Schematic capture, component selection, multilayer layout, routing and design checks.</p></div><span class="service-arrow">↗</span></div>
+        <div class="service-row"><span class="service-no">02</span><div><h3>Circuit Design</h3><p>Analog and digital circuits, power architecture, sensor interfaces and signal conditioning.</p></div><span class="service-arrow">↗</span></div>
+        <div class="service-row"><span class="service-no">03</span><div><h3>Embedded Firmware</h3><p>Embedded C/C++, peripheral drivers, communication interfaces, RTOS and debugging.</p></div><span class="service-arrow">↗</span></div>
+        <div class="service-row"><span class="service-no">04</span><div><h3>Embedded Linux</h3><p>Linux drivers, kernel modules, Yocto workflows and hardware-software integration.</p></div><span class="service-arrow">↗</span></div>
+      </div>
+    </div></section>
+
+    <section class="about wrap section" id="about">
+      <div class="about-art"><div class="about-frame"><span class="about-cross">+</span><div class="about-logo">AZ<span>.</span></div><span class="about-art-caption">HARDWARE MEETS SOFTWARE</span><span class="about-art-foot">ENGINEERING / PORTFOLIO</span></div></div>
+      <div class="about-copy"><div class="eyebrow">03 / ABOUT ME</div><h2>Curious by nature.<br><span class="muted">Engineer by practice.</span></h2><p>I'm Antony Zimson, an Embedded Systems Engineer interested in building dependable products at the intersection of electronics and software.</p><p>My work spans microcontroller-based development, firmware, hardware interfaces and embedded Linux. I enjoy breaking down complex problems, understanding systems at a low level and turning ideas into practical implementations.</p><a class="simple-link" href="#contact">Have a technical challenge? <span>↗</span></a></div>
+    </section>
+
+    <section class="toolkit"><div class="wrap section"><div class="eyebrow">04 / TOOLKIT</div><h2>Tools of the trade<span class="blue">.</span></h2>
+      <div class="skill-groups">
+        <div class="skill-group"><span>PROGRAMMING</span><div><b>C</b><b>C++</b><b>Embedded C</b></div></div>
+        <div class="skill-group"><span>PLATFORMS</span><div><b>STM32</b><b>NXP S32K</b><b>ARM Cortex</b></div></div>
+        <div class="skill-group"><span>SOFTWARE</span><div><b>FreeRTOS</b><b>Embedded Linux</b><b>Yocto</b><b>Buildroot</b></div></div>
+        <div class="skill-group"><span>INTERFACES</span><div><b>SPI</b><b>I²C</b><b>UART</b><b>CAN</b><b>Ethernet</b></div></div>
+        <div class="skill-group"><span>ENGINEERING</span><div><b>PCB Layout</b><b>Schematic Design</b><b>Debugging</b><b>System Integration</b></div></div>
+      </div>
+    </div></section>
+
+    <section class="process wrap section"><div class="section-heading"><div><div class="eyebrow">05 / HOW I WORK</div><h2>A clear path from<br><span class="muted">problem to progress.</span></h2></div><p>Transparent communication, defined milestones and practical engineering documentation at every stage.</p></div>
+      <div class="process-grid"><div><span>01</span><h3>Understand</h3><p>Discuss requirements, constraints, goals and deliverables.</p></div><div><span>02</span><h3>Design</h3><p>Plan the architecture and agree on an implementation approach.</p></div><div><span>03</span><h3>Develop</h3><p>Build the hardware, firmware or integrated solution.</p></div><div><span>04</span><h3>Validate</h3><p>Test, debug, document and hand over agreed deliverables.</p></div></div>
+    </section>
+
+    <section class="contact" id="contact"><div class="wrap contact-inner"><div class="eyebrow">06 / HAVE A PROJECT?</div><h2>Let's make<br>something <span class="gradient">work.</span></h2><p>Have an idea, a technical challenge or a project that needs an embedded engineering perspective? I'd be glad to hear about it.</p><a class="btn primary" id="email-button" href="mailto:antonyzimson@gmail.com?subject=Engineering%20Project%20Enquiry">Start a conversation <span>↗</span></a><div class="social-links"><a id="linkedin-link" href="https://www.linkedin.com/in/antonyzimson/" target="_blank" rel="noopener">LinkedIn ↗</a><a id="https://github.com/sherlockAnto" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a><a href="mailto:antonyzimson@gmail.com">Email ↗</a></div></div></section>
+  </main>
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">AZ</span><span>ANTONY<span class="blue">.</span></span></a><span>© <span id="year"></span> Antony Zimson. Built with curiosity.</span><a href="#home">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
