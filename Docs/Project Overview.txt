@@ -1,0 +1,235 @@
+Designed a master controller PCB for a 6-axis robotic arm, integrating the main microcontroller, an onboard BLDC motor-control section for 360° base rotation, power management and peripheral interfaces.
+
+The board acts as the central control unit, providing interfaces to connect and coordinate up to six motor axes. An additional motor-control board is planned to support the remaining motor-control requirements.
+
+Key Hardware Sections:
+
+Main microcontroller and GPIO interfaces
+
+Onboard BLDC motor-control and MOSFET switching circuit
+
+12V power input and protection
+
+3.3V and 2.5V voltage regulation
+
+USB-C and USB Power Delivery interface
+
+ADS112C04 analog signal acquisition
+
+MCP23S17 GPIO expansion
+
+External motor and peripheral connectors
+
+Design Focus: System architecture, schematic design, BLDC power-stage integration, power management and embedded hardware interfacing.
+
+1. Understand the overall architecture
+Before starting the schematic, understand how the complete system should work.
+
+The robotic arm has six motor axes. Each motor is responsible for moving a particular joint or part of the arm.
+
+The system is divided into three main parts:
+
+"Overall Arch.png"
+
+The important concept is that the master controller coordinates the system, while the motor-control hardware handles the electrical requirements of driving the motors.
+
+Overall Circuit
+
+"Overall Circuit.png"
+
+
+2. Main Controller Circuit
+Schematic: Pages 1, 2 and 8
+
+
+"STM32_MCU.png"
+
+How to design it:
+1. Select a microcontroller based on processing requirements, GPIO availability and communication interfaces.
+2. Connect the required power and ground pins.
+3. Add reset and clock circuits as required by the selected MCU.
+4. Identify GPIO pins for motor-control signals.
+5. Assign SPI, I²C and other communication interfaces for peripheral devices.
+6. Connect the required signals to the external motor connectors.
+How it works:
+
+The microcontroller acts as the brain of the robotic arm. It receives movement commands, processes them and generates the required control signals.
+
+For example, when a command is received to rotate the bottom of the robotic arm, the controller sends the corresponding control signals to the onboard BLDC motor-control section.
+
+3. Bottom 360° BLDC Motor-Control Circuit
+Schematic: Pages 3–5
+
+"Motor Controller.png"
+
+This is an important section because the master controller board includes the motor-control hardware for the bottom rotary axis.
+
+How to design it:
+1. First, identify the BLDC motor voltage and current requirements.
+2. Select suitable power MOSFETs based on the motor's electrical requirements.
+3. Add gate resistors to control the MOSFET gate signals.
+4. Add the TPD7104AF gate-driver ICs shown in the schematic.
+5. Add the required protection components and capacitors.
+6. Connect the control and feedback signals to the main controller.
+How it works:
+
+The microcontroller provides the control signals, while the gate-driver and MOSFET circuitry handles the power switching.
+
+This allows the motor-control stage to control the power delivered to the bottom BLDC motor, enabling the robotic arm's base to rotate.
+
+Important engineering note: The shown TPD7104AF and MOSFET circuits are power-switching stages. The schematic pages alone do not establish the complete BLDC commutation method, rotor-position feedback or speed-control algorithm. Those details need to be confirmed in the complete motor-control design.
+
+
+4. Power Input and Distribution
+Schematic: Page 6
+
+"Power Circuit.png"
+
+How to design it:
+1. Start with the 12V power input.
+2. Add the MOSFET-based power switching circuit.
+3. Add the required protection components.
+4. Include capacitors to stabilize the input and output supply.
+5. Distribute the required power to the different sections of the board.
+How it works:
+
+The power section receives the incoming 12V supply and manages its distribution to the motor-control and electronic circuits.
+
+This is particularly important because the motor circuits and microcontroller have different power requirements.
+
+. Voltage Regulation
+Schematic: Page 6
+
+How to design it:
+1. Select a regulator based on the required output voltage and current.
+2. Connect the input supply.
+3. Configure the feedback resistor network to obtain the required output voltage.
+4. Add input and output capacitors.
+5. Connect the regulated outputs to the corresponding circuits.
+How it works:
+
+The LM1085 adjustable regulators generate the 3.3V and 2.5V supply rails required by the board's electronic components.
+
+6. USB-C Interface
+Schematic: Page 9
+
+"USB_Connection.png"
+
+How to design it:
+1. Add a USB-C connector.
+2. Connect the CC1 and CC2 signals to the USB Power Delivery controller.
+3. Add the required configuration resistors.
+4. Include ESD protection for the USB data signals.
+5. Connect the USB data and power lines to their respective circuits.
+How it works:
+
+This section provides USB connectivity and USB Power Delivery management, allowing the board to interface with external USB equipment.
+
+7. Analog Signal Acquisition
+Schematic: Page 10
+
+"ADC Circuit.png"
+
+How to design it:
+1. Select an external ADC based on the required resolution and number of analog inputs.
+2. Connect the analog signals to its input channels.
+3. Add the required power, ground and reference connections.
+4. Connect the ADC to the main controller using I²C.
+How it works:
+
+The ADS112C04 converts analog signals into digital values that the main controller can read.
+
+This can be used for sensor and feedback acquisition, depending on the signals connected to its inputs.
+
+8. GPIO Expansion
+Schematic: Page 10
+
+"IO Expander.png"
+
+How to design it:
+1. Select a GPIO expander if the main controller does not have enough available GPIO pins.
+2. Connect the SPI communication signals.
+3. Configure the address and reset pins.
+4. Connect the additional GPIO pins to the required external interfaces.
+How it works:
+
+The MCP23S17 provides additional digital input/output pins through SPI communication, reducing the GPIO requirements of the main controller.
+9. External Motor Connectors and Interfaces
+Schematic: Pages 1 and 7
+
+How to design it:
+1. Identify the signals required by each motor or external motor-control circuit.
+2. Select suitable connectors based on current, voltage and signal requirements.
+3. Assign power, ground and communication/control pins.
+4. Route the signals from the main controller to the appropriate connectors.
+5. Verify pin assignments before PCB layout.
+How it works:
+
+These connectors provide the hardware interface between the master controller and external motor-control hardware.
+
+The master controller can coordinate commands for up to six motor axes through the system's interfaces. The additional motor-control board will provide the required motor-driving functionality for the axes not handled by the onboard BLDC section.
+
+PCB Design – 6-Axis Robotic Arm Master Controller
+1. PCB Layers and Board Characteristics
+Before starting PCB layout, define the board structure, copper layers, dimensions and manufacturing requirements.
+
+Our PCB specifications:
+Parameter	Specification
+Copper layers	4
+Board size	100 × 100 mm
+Board thickness	1.517 mm
+Minimum hole diameter	0.4 mm
+Impedance control	No
+
+Four-layer stack-up:
+- Top layer: Component placement and signal routing.
+- Inner Layer 1: Ground plane.
+- Inner Layer 2: Power distribution and additional routing.
+- Bottom layer: Signal routing.
+A four-layer PCB provides additional routing space, better power distribution and improved signal return paths.
+"4 Layer.png"
+
+
+2. Component Placement
+Component placement should be completed before routing. Good placement reduces track length, simplifies routing and helps minimize EMI.
+- Place the main controller considering its peripheral connections.
+- Keep power components and gate drivers close to their respective circuits.
+- Place USB protection components near the USB connector.
+- Keep analog circuits away from noisy switching sections.
+- Consider thermal management, connector accessibility and mechanical constraints.
+
+"Placement.png"
+
+3. PCB Routing
+
+Routing connects all components according to the schematic. Different signals require different routing considerations.
+
+USB Differential Routing
+- Route D+ and D− together.
+- Maintain consistent spacing and impedance.
+- Keep tracks short and avoid unnecessary vias.
+- Maintain a continuous ground reference.
+Power Routing
+- Calculate track width based on current requirements.
+- Use wider tracks for high-current paths.
+- Minimize power-path length and voltage drop.
+- Provide adequate copper for heat dissipation.
+EMI Reduction
+- Keep switching power loops as small as possible.
+- Separate noisy motor-control signals from sensitive analog signals.
+- Maintain continuous ground planes.
+- Avoid routing sensitive signals near MOSFET switching nodes.
+- Place decoupling capacitors close to IC power pins.
+
+4. Final PCB Verification
+Before manufacturing:
+- Run PCB Design Rule Check (DRC).
+- Verify track widths and clearances.
+- Check unconnected signals and vias.
+- Inspect copper zones and ground connections.
+- Review the 3D model for mechanical issues.
+- Generate Gerber and drill files.
+Design workflow: Specifications → Layer Stack-up → Component Placement → Routing → Ground Planes → DRC → 3D Review → Manufacturing.
+
+"Front View.png"
+"BackView.png"

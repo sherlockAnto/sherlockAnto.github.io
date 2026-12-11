@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Project overview for the 6-Axis Robot Arm by Antony Zimson.">
+  <title>6-Axis Robot Arm | Antony Zimson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="header">
+    <a class="brand" href="index.html#home" aria-label="Antony Zimson home"><span class="brand-mark">AZ</span><span>ANTONY<span class="blue">.</span></span></a>
+    <a class="project-back" href="index.html#work">← BACK TO WORK</a>
+  </header>
+
+  <main>
+    <section class="wrap section project-detail" id="top">
+      <a class="project-back" href="index.html#work">← ALL PROJECTS</a>
+      <div class="project-detail-heading">
+        <div class="eyebrow">SELECTED PROJECT / 01</div>
+        <h1>6-Axis<br><span class="gradient">Robot Arm.</span></h1>
+        <p>Designed a master controller PCB for a 6-axis robotic arm, integrating motor control, power management and peripheral interfaces.</p>
+      </div>
+      <div class="project-detail-gallery" aria-label="Project board images">
+        <figure><img src="images/6-Axis%20Robotic%20Arm%20Front%20View.png" alt="Front view of the 6-Axis Robot Arm" decoding="async"><figcaption>FRONT</figcaption></figure>
+        <figure><img src="images/6_Axis-Robotic%20Arm.jpg" alt="Rear view of the 6-Axis Robot Arm" decoding="async"><figcaption>REAR</figcaption></figure>
+      </div>
+      <article class="project-overview">
+        <span class="project-type">PCB DESIGN · EMBEDDED FIRMWARE</span>
+        <h2>Project overview</h2>
+        <p>Designed a master controller PCB for a 6-axis robotic arm, integrating the main microcontroller, an onboard BLDC motor-control section for 360&deg; base rotation, power management and peripheral interfaces.</p>
+        <p>The board acts as the central control unit, providing interfaces to connect and coordinate up to six motor axes. An additional motor-control board is planned to support the remaining motor-control requirements.</p>
+
+        <h3>Key Hardware Sections</h3>
+        <ul class="project-feature-list">
+          <li>Main microcontroller and GPIO interfaces</li>
+          <li>Onboard BLDC motor-control and MOSFET switching circuit</li>
+          <li>12V power input and protection</li>
+          <li>3.3V and 2.5V voltage regulation</li>
+          <li>USB-C and USB Power Delivery interface</li>
+          <li>ADS112C04 analog signal acquisition</li>
+          <li>MCP23S17 GPIO expansion</li>
+          <li>External motor and peripheral connectors</li>
+        </ul>
+        <p><strong>Design Focus:</strong> System architecture, schematic design, BLDC power-stage integration, power management and embedded hardware interfacing.</p>
+
+        <section class="project-overview-section">
+          <h3>1. Understand the overall architecture</h3>
+          <p>Before starting the schematic, understand how the complete system should work.</p>
+          <p>The robotic arm has six motor axes. Each motor is responsible for moving a particular joint or part of the arm.</p>
+          <p>The system is divided into three main parts:</p>
+          <figure class="project-overview-image"><img src="images/Overall%20Arch.png" alt="Overall architecture of the 6-axis robotic arm controller" decoding="async"></figure>
+          <p>The important concept is that the master controller coordinates the system, while the motor-control hardware handles the electrical requirements of driving the motors.</p>
+          <h4>Overall Circuit</h4>
+          <figure class="project-overview-image"><img src="images/Overall%20Circuit.png" alt="Overall circuit diagram for the 6-axis robotic arm controller" decoding="async"></figure>
+        </section>
+
+        <section class="project-overview-section">
+          <h3>2. Main Controller Circuit</h3>
+          <p><strong>Schematic:</strong> Pages 1, 2 and 8</p>
+          <figure class="project-overview-image"><img src="images/STM32_MCU.png" alt="STM32 main controller circuit schematic" decoding="async"></figure>
+          <h4>How to design it</h4>
+          <ol>
+            <li>Select a microcontroller based on processing requirements, GPIO availability and communication interfaces.</li>
+            <li>Connect the required power and ground pins.</li>
+            <li>Add reset and clock circuits as required by the selected MCU.</li>
+            <li>Identify GPIO pins for motor-control signals.</li>
+            <li>Assign SPI, I&sup2;C and other communication interfaces for peripheral devices.</li>
+            <li>Connect the required signals to the external motor connectors.</li>
+          </ol>
+          <h4>How it works</h4>
+          <p>The microcontroller acts as the brain of the robotic arm. It receives movement commands, processes them and generates the required control signals.</p>
+          <p>For example, when a command is received to rotate the bottom of the robotic arm, the controller sends the corresponding control signals to the onboard BLDC motor-control section.</p>
+        </section>
+
+        <section class="project-overview-section">
+          <h3>3. Bottom 360&deg; BLDC Motor-Control Circuit</h3>
+          <p><strong>Schematic:</strong> Pages 3&ndash;5</p>
+          <figure class="project-overview-image"><img src="images/Motor%20Controller.png" alt="Bottom BLDC motor-control circuit schematic" decoding="async"></figure>
+          <p>This is an important section because the master controller board includes the motor-control hardware for the bottom rotary axis.</p>
+          <h4>How to design it</h4>
+          <ol>
+            <li>First, identify the BLDC motor voltage and current requirements.</li>
+            <li>Select suitable power MOSFETs based on the motor's electrical requirements.</li>
+            <li>Add gate resistors to control the MOSFET gate signals.</li>
+            <li>Add the TPD7104AF gate-driver ICs shown in the schematic.</li>
+            <li>Add the required protection components and capacitors.</li>
+            <li>Connect the control and feedback signals to the main controller.</li>
+          </ol>
+          <h4>How it works</h4>
+          <p>The microcontroller provides the control signals, while the gate-driver and MOSFET circuitry handles the power switching.</p>
+          <p>This allows the motor-control stage to control the power delivered to the bottom BLDC motor, enabling the robotic arm's base to rotate.</p>
+          <p><strong>Important engineering note:</strong> The shown TPD7104AF and MOSFET circuits are power-switching stages. The schematic pages alone do not establish the complete BLDC commutation method, rotor-position feedback or speed-control algorithm. Those details need to be confirmed in the complete motor-control design.</p>
+        </section>
+
+        <section class="project-overview-section">
+          <h3>4. Power Input and Distribution</h3>
+          <p><strong>Schematic:</strong> Page 6</p>
+          <figure class="project-overview-image"><img src="images/Power%20Circuit.png" alt="Power input and distribution circuit schematic" decoding="async"></figure>
+          <h4>How to design it</h4>
+          <ol>
+            <li>Start with the 12V power input.</li>
+            <li>Add the MOSFET-based power switching circuit.</li>
+            <li>Add the required protection components.</li>
+            <li>Include capacitors to stabilize the input and output supply.</li>
+            <li>Distribute the required power to the different sections of the board.</li>
+          </ol>
+          <h4>How it works</h4>
+          <p>The power section receives the incoming 12V supply and manages its distribution to the motor-control and electronic circuits.</p>
+          <p>This is particularly important because the motor circuits and microcontroller have different power requirements.</p>
+        </section>
+
+        <section class="project-overview-section">
+          <h3>5. Voltage Regulation</h3>
+          <p><strong>Schematic:</strong> Page 6</p>
+          <h4>How to design it</h4>
+          <ol>
+            <li>Select a regulator based on the required output voltage and current.</li>
+            <li>Connect the input supply.</li>
+            <li>Configure the feedback resistor network to obtain the required output voltage.</li>
+            <li>Add input and output capacitors.</li>
+            <li>Connect the regulated outputs to the corresponding circuits.</li>
+          </ol>
+          <h4>How it works</h4>
+          <p>The LM1085 adjustable regulators generate the 3.3V and 2.5V supply rails required by the board's electronic components.</p>
+        </section>
+
+        <section class="project-overview-section">
+          <h3>6. USB-C Interface</h3>
+          <p><strong>Schematic:</strong> Page 9</p>
+          <figure class="project-overview-image"><img src="images/USB_Connection.png" alt="USB-C and USB Power Delivery interface schematic" decoding="async"></figure>
+          <h4>How to design it</h4>
+          <ol>
+            <li>Add a USB-C connector.</li>
+            <li>Connect the CC1 and CC2 signals to the USB Power Delivery controller.</li>
+            <li>Add the required configuration resistors.</li>
+            <li>Include ESD protection for the USB data signals.</li>
+            <li>Connect the USB data and power lines to their respective circuits.</li>
+          </ol>
+          <h4>How it works</h4>
+          <p>This section provides USB connectivity and USB Power Delivery management, allowing the board to interface with external USB equipment.</p>
+        </section>
+
+        <section class="project-overview-section">
+          <h3>7. Analog Signal Acquisition</h3>
+          <p><strong>Schematic:</strong> Page 10</p>
+          <figure class="project-overview-image"><img src="images/ADC%20Circuit.png" alt="ADS112C04 analog signal acquisition circuit schematic" decoding="async"></figure>
+          <h4>How to design it</h4>
+          <ol>
+            <li>Select an external ADC based on the required resolution and number of analog inputs.</li>
+            <li>Connect the analog signals to its input channels.</li>
+            <li>Add the required power, ground and reference connections.</li>
+            <li>Connect the ADC to the main controller using I&sup2;C.</li>
+          </ol>
+          <h4>How it works</h4>
+          <p>The ADS112C04 converts analog signals into digital values that the main controller can read.</p>
+          <p>This can be used for sensor and feedback acquisition, depending on the signals connected to its inputs.</p>
+        </section>
+
+        <section class="project-overview-section">
+          <h3>8. GPIO Expansion</h3>
+          <p><strong>Schematic:</strong> Page 10</p>
+          <figure class="project-overview-image"><img src="images/IO%20Expander.png" alt="MCP23S17 GPIO expansion circuit schematic" decoding="async"></figure>
+          <h4>How to design it</h4>
+          <ol>
+            <li>Select a GPIO expander if the main controller does not have enough available GPIO pins.</li>
+            <li>Connect the SPI communication signals.</li>
+            <li>Configure the address and reset pins.</li>
+            <li>Connect the additional GPIO pins to the required external interfaces.</li>
+          </ol>
+          <h4>How it works</h4>
+          <p>The MCP23S17 provides additional digital input/output pins through SPI communication, reducing the GPIO requirements of the main controller.</p>
+        </section>
+
+        <section class="project-overview-section">
+          <h3>9. External Motor Connectors and Interfaces</h3>
+          <p><strong>Schematic:</strong> Pages 1 and 7</p>
+          <h4>How to design it</h4>
+          <ol>
+            <li>Identify the signals required by each motor or external motor-control circuit.</li>
+            <li>Select suitable connectors based on current, voltage and signal requirements.</li>
+            <li>Assign power, ground and communication/control pins.</li>
+            <li>Route the signals from the main controller to the appropriate connectors.</li>
+            <li>Verify pin assignments before PCB layout.</li>
+          </ol>
+          <h4>How it works</h4>
+          <p>These connectors provide the hardware interface between the master controller and external motor-control hardware.</p>
+          <p>The master controller can coordinate commands for up to six motor axes through the system's interfaces. The additional motor-control board will provide the required motor-driving functionality for the axes not handled by the onboard BLDC section.</p>
+        </section>
+
+        <section class="project-overview-section pcb-design-section">
+          <h2>PCB Design &ndash; 6-Axis Robotic Arm Master Controller</h2>
+
+          <h3>1. PCB Layers and Board Characteristics</h3>
+          <p>Before starting PCB layout, define the board structure, copper layers, dimensions and manufacturing requirements.</p>
+          <div class="project-spec-table">
+            <table>
+              <thead>
+                <tr><th>Parameter</th><th>Specification</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Copper layers</td><td>4</td></tr>
+                <tr><td>Board size</td><td>100 &times; 100 mm</td></tr>
+                <tr><td>Board thickness</td><td>1.517 mm</td></tr>
+                <tr><td>Minimum hole diameter</td><td>0.4 mm</td></tr>
+                <tr><td>Impedance control</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Four-layer stack-up</h4>
+          <ul class="project-feature-list">
+            <li>Top layer: Component placement and signal routing.</li>
+            <li>Inner Layer 1: Ground plane.</li>
+            <li>Inner Layer 2: Power distribution and additional routing.</li>
+            <li>Bottom layer: Signal routing.</li>
+          </ul>
+          <p>A four-layer PCB provides additional routing space, better power distribution and improved signal return paths.</p>
+
+          <h3>2. Component Placement</h3>
+          <p>Component placement should be completed before routing. Good placement reduces track length, simplifies routing and helps minimize EMI.</p>
+          <ul class="project-feature-list">
+            <li>Place the main controller considering its peripheral connections.</li>
+            <li>Keep power components and gate drivers close to their respective circuits.</li>
+            <li>Place USB protection components near the USB connector.</li>
+            <li>Keep analog circuits away from noisy switching sections.</li>
+            <li>Consider thermal management, connector accessibility and mechanical constraints.</li>
+          </ul>
+          <figure class="project-overview-image"><img src="images/Placement.png" alt="Component placement view of the master controller PCB" decoding="async"></figure>
+
+          <h3>3. PCB Routing</h3>
+          <p>Routing connects all components according to the schematic. Different signals require different routing considerations.</p>
+
+          <h4>USB Differential Routing</h4>
+          <ul class="project-feature-list">
+            <li>Route D+ and D&minus; together.</li>
+            <li>Maintain consistent spacing and impedance.</li>
+            <li>Keep tracks short and avoid unnecessary vias.</li>
+            <li>Maintain a continuous ground reference.</li>
+          </ul>
+
+          <h4>Power Routing</h4>
+          <ul class="project-feature-list">
+            <li>Calculate track width based on current requirements.</li>
+            <li>Use wider tracks for high-current paths.</li>
+            <li>Minimize power-path length and voltage drop.</li>
+            <li>Provide adequate copper for heat dissipation.</li>
+          </ul>
+
+          <h4>EMI Reduction</h4>
+          <ul class="project-feature-list">
+            <li>Keep switching power loops as small as possible.</li>
+            <li>Separate noisy motor-control signals from sensitive analog signals.</li>
+            <li>Maintain continuous ground planes.</li>
+            <li>Avoid routing sensitive signals near MOSFET switching nodes.</li>
+            <li>Place decoupling capacitors close to IC power pins.</li>
+          </ul>
+
+          <h3>4. Final PCB Verification</h3>
+          <p>Before manufacturing:</p>
+          <ul class="project-feature-list">
+            <li>Run PCB Design Rule Check (DRC).</li>
+            <li>Verify track widths and clearances.</li>
+            <li>Check unconnected signals and vias.</li>
+            <li>Inspect copper zones and ground connections.</li>
+            <li>Review the 3D model for mechanical issues.</li>
+            <li>Generate Gerber and drill files.</li>
+          </ul>
+          <p><strong>Design workflow:</strong> Specifications &rarr; Layer Stack-up &rarr; Component Placement &rarr; Routing &rarr; Ground Planes &rarr; DRC &rarr; 3D Review &rarr; Manufacturing.</p>
+
+          <div class="project-pcb-views">
+            <figure class="project-overview-image"><img src="images/Front%20View.png" alt="Front view of the 6-axis robotic arm master controller PCB" decoding="async"><figcaption>FRONT VIEW</figcaption></figure>
+            <figure class="project-overview-image"><img src="images/BackView.png" alt="Back view of the 6-axis robotic arm master controller PCB" decoding="async"><figcaption>BACK VIEW</figcaption></figure>
+          </div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="index.html#home"><span class="brand-mark">AZ</span><span>ANTONY<span class="blue">.</span></span></a><span>© <span id="year"></span> Antony Zimson. Built with curiosity.</span><a href="#top">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
